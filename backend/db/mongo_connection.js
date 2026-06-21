@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import connectDB from "d:/learningbackend/backend_practice/project01/src/db";
+
 
 
 const connectionDB = async () => {
@@ -15,4 +15,4 @@ const connectionDB = async () => {
 
 }
 
-export default connectDB
+export default connectionDB
