@@ -1,6 +1,6 @@
 import mongoose,{Schema} from "mongoose";
-import bycrypt from "bcrypt"
-import CryptoJS from "crypto-js";
+import bcrypt from "bcrypt";
+import crypto from "crypto";
 import jwt from "jsonwebtoken"
 
 const userSchema = new Schema(
@@ -45,17 +45,12 @@ const userSchema = new Schema(
             },
         },
         mobile:{
-            type:string,
+            type:String,
             required:true,
             trim:true,
 
         },
         password:{
-            type:String,
-            required:true,
-            trim:true,
-        },
-        confirmPassword:{
             type:String,
             required:true,
             trim:true,
@@ -126,15 +121,14 @@ const userSchema = new Schema(
     },
 );
 
-userSchema.pre("save",async function(next) {
-    if(!this.isModified("password")) return next;
+userSchema.pre("save", async function () {
+    if (!this.isModified("password")) return;
 
-    this.password = await bycrypt.hash(this.password,10);
-    next();
+    this.password = await bcrypt.hash(this.password, 10);
 });
 
 userSchema.methods.isPasswordCorrect = async function (password) {
-    return bycrypt.compare(password,this.password);
+    return bcrypt.compare(password,this.password);
 };
 
 userSchema.methods.generateAccessToken = function(){
@@ -175,4 +169,4 @@ userSchema.methods.generateTemporaryToken = function() {
     return {unHashedToken,hashedTOKEN,tokenExpiry};
 }
 
-export default User = mongoose.model("User",userSchema);
+export const User = mongoose.model("User",userSchema);

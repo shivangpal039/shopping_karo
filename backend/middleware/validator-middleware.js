@@ -1,8 +1,8 @@
-import {validatorResult} from "express-validator"
+import { validationResult } from "express-validator";
 import { API_ERROR } from "../utils/API_ERROR.js"
 
 const validator = (req , res , next) =>{
-    const error = validatorResult(req);
+    const error = validationResult(req);
     if(error.isEmpty()){
         return next();
     }

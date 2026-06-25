@@ -1,5 +1,5 @@
 import { cookie } from "express-validator";
-import User from "../model/user.model.js";
+import { User } from "../model/user.model.js";
 import { API_ERROR } from "../utils/API_ERROR.js";
 import { API_RESPONSE } from "../utils/API_RESPONSE.js";
 import {asyncHandler} from "../utils/ASYNCHANDLER.js"
@@ -10,8 +10,8 @@ const generateAccessTokenRefreshToken = async (userId) => {
     try {
         
         const user = await User.findById(userId);
-        const accessToken = User.accessToken();
-        const refreshToken = User.refreshToken();
+        const accessToken = user.generateAccessToken();
+        const refreshToken = user.generateRefreshToken();
 
         user.refreshToken = refreshToken;
         await user.save({validateBeforeSave:false});
@@ -19,33 +19,52 @@ const generateAccessTokenRefreshToken = async (userId) => {
         return {accessToken , refreshToken};
 
     } catch (error) {
+        // console.log("error:",error);
+        // throw error;
         throw new API_ERROR(500,"Something went wrong while generating access token");
     }
 }
 
 const registerUser = asyncHandler( async (req , res) =>{
+   
+
     
-    const {username , email , password } = await req.body;
     
+   const {
+    username,
+    email,
+    password,
+    mobile,
+    fullname
+} = req.body;
+
+   
     const existedUser = await User.findOne({
         $or:[{username},{email}],
     });
 
+
+    
+
     if(existedUser){
         throw new API_ERROR(409,"User already existed",[]);
     };
-
+    
     const user = await User.create({
-        username,
-        email,
-        password,
-        isEmailVerified : false,
-        mobile,
-        isMobileVerified:false,
-    });
+    username,
+    email,
+    password,
+    mobile,
+    fullname,
+    isEmailVerified: false,
+    isMobileVerified: false,
+});
+
+ 
+   
 
     const {unHashedToken , hashedToken , tokenExpiry} = user.generateTemporaryToken();
-
+    
     // email and mobile verification and token expiry 
 
     user.save({validateBeforeSave:false});
@@ -56,9 +75,10 @@ const registerUser = asyncHandler( async (req , res) =>{
         throw new API_ERROR(500,"Something went wrong while genrating user");
     }
 
-    return
-    res.status(201)
-    .json(
+    // console.log("Database:", mongoose.connection.name);
+    // console.log("Collection:", User.collection.name);
+
+    return res.status(201).json(
         new API_RESPONSE(
             
                 200,
@@ -77,7 +97,7 @@ const login = asyncHandler( async (req , res) =>{
         throw new API_ERROR(400,"email or username is required");
     }
 
-    const user = await findOne({
+    const user = await User.findOne({
         $or:[{username},{email}]
     });
 
@@ -123,7 +143,7 @@ const logout = asyncHandler(async(req,res) =>{
         req.user._id,
         {
             $set:{
-                refreshToken ="",
+                refreshToken :"",
             },
             
         },
@@ -138,8 +158,8 @@ const logout = asyncHandler(async(req,res) =>{
     };
 
     res.status(200)
-    .clearCookies('accessToken',options)
-    .clearCookies('refreshToken',options)
+    .clearCookie('accessToken',options)
+    .clearCookie('refreshToken',options)
     .json(
         new API_RESPONSE(200,req.user,"user logout")
     )
@@ -148,5 +168,6 @@ const logout = asyncHandler(async(req,res) =>{
 export {
     generateAccessTokenRefreshToken,
     registerUser,
-    loggedInUser,
+    login,
+    logout,
 }
