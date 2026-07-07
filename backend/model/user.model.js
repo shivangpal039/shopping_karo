@@ -2,9 +2,15 @@ import mongoose,{Schema} from "mongoose";
 import bcrypt from "bcrypt";
 import crypto from "crypto";
 import jwt from "jsonwebtoken"
+import { type } from "os";
 
 const userSchema = new Schema(
     {
+        role :{
+            type:[String],
+            enum :['admin','customer','deliverypartner','seller'],
+            default:['customer'],
+        },
         avatar :{
             type :{
                 url : String,

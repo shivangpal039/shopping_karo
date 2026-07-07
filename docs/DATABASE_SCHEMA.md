@@ -2,16 +2,27 @@
 
 ## Users_Schema
 
-- avatar
 - _id
-- name
-- email
-- password
-- address
-- phone
 - role (customer, admin, delivery partner)
-- browsing_history
-- purchase_history
+- avatar
+- username
+- email
+- fullname(firstname:,middlename:,lastname:)
+- mobile
+- password
+- address (houseNo:,street:,area:,city:,state:,pincode:,country:)
+
+- isEmailVerified
+- isMobileVerified
+
+- refreshToken
+
+- forgotPasswordToken
+- forgotPasswordExpiry
+
+- forgotEmailToken
+- forgotEmailExpiry
+
 
 ## Products_Schema
 

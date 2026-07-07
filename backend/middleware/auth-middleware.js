@@ -13,7 +13,7 @@ const verifyToken = asyncHandler(async(req , res , next)=>{
 
     try {
         const decodeToken = jwt.verify(token,process.env.ACCESS_TOKEN_SECRET);
-        const user = await User.findById(decodeToken?._id).select("-password -emailVerificationToken -refreshToken -emailVerificationTokenExpiry");
+        const user = await User.findById(decodeToken?._id).select("-password -emailVerificationToken -refreshToken -emailVerificationTokenExpiry -isEmailVerified -isMobileVerified -createdAt -updatedAt ");
 
         if(!user){
             throw new API_ERROR(401,"Invalid access token");

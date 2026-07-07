@@ -31,12 +31,13 @@ const registerUser = asyncHandler( async (req , res) =>{
     
     
    const {
+    fullname,
     username,
     email,
     password,
     mobile,
-    fullname
-} = req.body;
+    address
+    } = req.body;
 
    
     const existedUser = await User.findOne({
@@ -51,11 +52,12 @@ const registerUser = asyncHandler( async (req , res) =>{
     };
     
     const user = await User.create({
+    fullname,    
     username,
     email,
     password,
     mobile,
-    fullname,
+    address,
     isEmailVerified: false,
     isMobileVerified: false,
 });
@@ -70,6 +72,8 @@ const registerUser = asyncHandler( async (req , res) =>{
     user.save({validateBeforeSave:false});
 
     const createsUser = await User.findById(user._id).select("-password -emailVerificationToken -refreshToken -emailVerificationTokenExpiry");
+
+    console.log(createsUser); // gives id , full name , username , email , mobile , address
 
     if(!createsUser){
         throw new API_ERROR(500,"Something went wrong while genrating user");
@@ -96,13 +100,16 @@ const login = asyncHandler( async (req , res) =>{
     if(! (email || username)){
         throw new API_ERROR(400,"email or username is required");
     }
+    if(!password) {
+        throw new API_ERROR(400, "password is required");
+    }
 
     const user = await User.findOne({
         $or:[{username},{email}]
     });
 
     if(!user){
-        throw new API_ERROR(400,"user not exist");
+        throw new API_ERROR(400,"User does not exist");
     }
 
     const isPasswordValid = await user.isPasswordCorrect(password);
@@ -115,11 +122,15 @@ const login = asyncHandler( async (req , res) =>{
 
     const loggedInUser = await User.findById(user._id).select("-password -emailVerificationToken -refreshToken -emailVerificationTokenExpiry");
 
+    // const options = {
+    //     httpOnly : true,
+    //     secure: true,
+    // };
     const options = {
-        httpOnly : true,
-        secure: true,
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",
     };
-
     return res.status(200)
     .cookie("accessToken",accessToken,options)
     .cookie("refreshToken",refreshToken,options)
@@ -127,8 +138,6 @@ const login = asyncHandler( async (req , res) =>{
         new API_RESPONSE(
             200,
             {user:loggedInUser,
-                accessToken,
-                refreshToken
             },
             "user logged in successfully"
             
@@ -165,9 +174,15 @@ const logout = asyncHandler(async(req,res) =>{
     )
 });
 
+const getUser = async(req , res) =>{
+    return res.status(200)
+    .json(new API_RESPONSE(200,req.user,"user details"))
+}
+
 export {
     generateAccessTokenRefreshToken,
     registerUser,
     login,
+    getUser,
     logout,
 }
