@@ -74,7 +74,7 @@ function Register() {
     try {
       const res = await registerUser(formData);
 
-      console.log(res.data);
+      // console.log(res.data);
 
       setMessage(res.data.message || "Registration successful 🎉");
 
