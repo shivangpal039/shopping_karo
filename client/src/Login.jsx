@@ -29,7 +29,7 @@ function Login() {
     try {
       const res = await loginUser(formData);
 
-      // console.log(res.data);
+      console.log(res.data);
 
       localStorage.setItem(
         "accessToken",
