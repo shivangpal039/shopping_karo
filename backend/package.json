@@ -1,0 +1,41 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "backend for shopping karo",
+  "keywords": [
+    "shopping",
+    "cart",
+    "backend",
+    "ecommerce"
+  ],
+  "homepage": "https://github.com/shivangpal039/shopping_karo#readme",
+  "bugs": {
+    "url": "https://github.com/shivangpal039/shopping_karo/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shivangpal039/shopping_karo.git"
+  },
+  "license": "ISC",
+  "author": "shivang pal",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon ./server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "crypto-js": "^4.2.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "imagekit": "^6.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.7.0",
+    "multer": "^2.2.0",
+    "nodemon": "^3.1.14"
+  }
+}

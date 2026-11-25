@@ -1,0 +1,41 @@
+export const feed = async(req,res)=>{
+
+    try{
+
+        const page = parseInt(req.query.page);
+        const limit = parseInt(req.query.limit);
+
+        let query = {};
+
+        const skip = (page - 1) * limit;
+
+        const [product,totalProduct] = await
+        Promise.all([
+            Product.find(query)
+            .sort({createdAt : -1})
+            .limit(limit)
+            .skip(skip)                .select("productName price discount productType image.url")
+            Product.countDocuments(query)
+        ]);
+
+        return res.status(200)
+        .json(
+            success:true,
+            currentPage:page,
+            limit,
+            totalProduct,
+            data:product
+        )
+    }
+    catch(error){
+
+        console.Error("Error in fetching product feed :",error);
+
+        res.status(500)
+        .json(
+            success:false,
+            message:"server error while fetching data"
+        )
+
+    }
+};
