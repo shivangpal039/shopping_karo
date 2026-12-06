@@ -74,6 +74,11 @@ function Register() {
     try {
       const res = await registerUser(formData);
 
+<<<<<<< HEAD
+=======
+      console.log(res.data);
+
+>>>>>>> 2fd0472cb1bc40a0fff3d4e47e9b9b90feafd6cf
       setMessage(res.data.message || "Registration successful 🎉");
 
       // optional redirect after 1.5 sec
@@ -82,6 +87,11 @@ function Register() {
       }, 1500);
 
     } catch (err) {
+<<<<<<< HEAD
+=======
+      console.log(err.response?.data);
+
+>>>>>>> 2fd0472cb1bc40a0fff3d4e47e9b9b90feafd6cf
       setError(
         err.response?.data?.message ||
         "Registration failed"

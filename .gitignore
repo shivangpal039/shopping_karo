@@ -1,1 +1,10 @@
 backend/*.env
+.git/
+.postman/
+docs/
+postman/
+server/
+code.txt
+
+client/*node_modules
+client/*.gitignore

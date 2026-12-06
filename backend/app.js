@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser"
 import { API_RESPONSE } from "./utils/API_RESPONSE.js";
 import authRouter from "./routes/auth-routes.js";
 import productRouter from "./routes/product.routes.js"
+import orderWishlist from "./routes/orderWishlist.route.js"
 
 const app = express();
 
@@ -24,16 +25,7 @@ app.use("/api/v1/auth",authRouter);
 
 app.use("/api/v1/product",productRouter);
 
-app.use((err, req, res, next) => {
-    // Fallback to 500 if status code is missing
-    const statusCode = err.statusCode || 500;
-    
-    return res.status(statusCode).json({
-        success: false,
-        message: err.message || "Internal Server Error",
-        error: err.error || []
-    });
-});
+app.use("/api/v1/orderWishlist",orderWishlist);
 
 app.get('/',(req,res)=>{
     res

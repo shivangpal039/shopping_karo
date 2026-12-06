@@ -5,7 +5,7 @@ const productSchema = new Schema(
         image :{
             url:{
                 type:String,
-                required:true,
+                require:true,
             },
             fileId:{
                 type:String,
@@ -19,12 +19,12 @@ const productSchema = new Schema(
         },
         productName :{
             type:String,
-            required:true,
+            require:true,
             trim:true,
         },
         productPrice:{
             type:Number,
-            required:true,
+            require:true,
             trim:true,
         },
         discount:{
@@ -35,12 +35,12 @@ const productSchema = new Schema(
         discription:{
             type:String,
             trim:true,
-            required:true,
+            require:true,
         },
         sellerId :{
             type:Schema.Types.ObjectId,
             ref:"User",
-            required:true,
+            require:true,
             trim:true,
         },
     },
@@ -49,4 +49,4 @@ const productSchema = new Schema(
     }
 );
 
-export default mongoose.model("Product",productSchema);
+export const Product = mongoose.model("Product",productSchema);
